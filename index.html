@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=0.6, minimum-scale=0.25, maximum-scale=3.0, user-scalable=yes" />
+  <title>রেজাউল'স লার্নিং পয়েন্ট — স্মার্ট কোচিং ম্যানেজমেন্ট (Desktop View)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+
+      --grad-hero: linear-gradient(120deg, #4f46e5 0%, #2563eb 42%, #06b6d4 78%, #10b981 100%);
+      --grad-sidebar: linear-gradient(180deg, #090d16 0%, #171941 52%, #0c2d48 100%);
+      --grad-blue: linear-gradient(135deg, #2563eb, #38bdf8);
+      --grad-purple: linear-gradient(135deg, #7c3aed, #ec4899);
+      --grad-green: linear-gradient(135deg, #059669, #34d399);
+      --grad-amber: linear-gradient(135deg, #d97706, #fbbf24);
+      --grad-rose: linear-gradient(135deg, #e11d48, #fb7185);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.12), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: auto;
+    }
+
+    /* Enforced Desktop Shell */
+    .app-shell {
+      display: flex;
+      min-width: 1200px;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 276px;
+      flex-shrink: 0;
+      background: var(--grad-sidebar);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 30;
+      box-shadow: 6px 0 28px rgba(15, 23, 42, 0.22);
+    }
+
+    .brand {
+      padding: 22px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--grad-hero);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.5);
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
+      color: #bae6fd;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(186, 230, 253, 0.3);
+      margin-top: 3px;
+    }
+
+    .brand h1 {
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .nav-list {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 10px 13px;
+      border-radius: 13px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn .nav-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .nav-btn.active {
+      background: var(--grad-hero);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-btn.active .nav-ico {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .sidebar-footer {
+      padding: 14px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .main-wrap {
+      flex: 1;
+      min-width: 924px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .desktop-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .page-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .content {
+      padding: 24px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .section {
+      display: none;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .home-hero {
+      background: var(--grad-hero);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 16px 34px rgba(37, 99, 235, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .home-hero::after {
+      content: "🎓";
+      position: absolute;
+      right: 24px;
+      bottom: -18px;
+      font-size: 110px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .home-hero h2 {
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .home-hero p {
+      font-size: 14px;
+      color: #f0f9ff;
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .quick-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .quick-tile:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+    }
+
+    .quick-tile .q-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      color: #fff;
+    }
+
+    .quick-tile strong {
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .quick-tile span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.18s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .stat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .bg-blue { background: var(--grad-blue); }
+    .bg-purple { background: var(--grad-purple); }
+    .bg-green { background: var(--grad-green); }
+    .bg-amber { background: var(--grad-amber); }
+    .bg-rose { background: var(--grad-rose); }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin: 2px 0;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tutor-showcase {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 55%, #fdf4ff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tutor-profile-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tutor-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: var(--grad-purple);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      box-shadow: 0 10px 20px rgba(124, 58, 237, 0.28);
+      flex-shrink: 0;
+    }
+
+    .tutor-meta h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .tutor-meta .tutor-role {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #4f46e5;
+      margin-bottom: 4px;
+    }
+
+    .tutor-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--grad-hero);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--grad-green);
+      color: #ffffff;
+    }
+
+    .btn-sms {
+      background: var(--grad-blue);
+      color: #ffffff;
+    }
+
+    .btn-purple {
+      background: var(--grad-purple);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .status-panel {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .status-panel-head {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .head-paid {
+      background: linear-gradient(90deg, #ecfdf5, #d1fae5);
+      color: #065f46;
+      border-bottom: 1px solid #a7f3d0;
+    }
+
+    .head-unpaid {
+      background: linear-gradient(90deg, #fef2f2, #fee2e2);
+      color: #991b1b;
+      border-bottom: 1px solid #fecaca;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-info {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge-paid {
+      background: #d1fae5;
+      color: #059669;
+    }
+
+    .badge-unpaid {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .badge-warn {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .receipt-box {
+      border: 2px dashed #2563eb;
+      background: linear-gradient(135deg, #eff6ff 0%, #fdf4ff 100%);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .receipt-head {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #bfdbfe;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      .sidebar, .topbar, .no-print, .toast {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .app-shell, .main-wrap {
+        min-width: 0;
+      }
+      .content {
+        padding: 0;
+      }
+      .card, .tutor-showcase {
+        box-shadow: none;
+        border: 1px solid #e2e8f0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-logo">
+            <div class="brand-icon">🎓</div>
+            <div>
+              <h1>রেজাউল'স লার্নিং পয়েন্ট</h1>
+              <span class="brand-badge">Desktop View • v4.4</span>
+            </div>
+          </div>
+          <p>স্মার্ট কোচিং, ব্যাচ, বেতন ও SMS</p>
+        </div>
+
+        <nav class="nav-list" id="navList">
+          <button type="button" class="nav-btn active" data-tab="dashboard">
+            <span class="nav-ico">🏠</span> হোম ও ড্যাশবোর্ড
+          </button>
+          <button type="button" class="nav-btn" data-tab="tutor">
+            <span class="nav-ico">🧑‍🏫</span> টিউটর তথ্য
+          </button>
+          <button type="button" class="nav-btn" data-tab="batches">
+            <span class="nav-ico">🗂️</span> ব্যাচ ব্যবস্থাপনা
+          </button>
+          <button type="button" class="nav-btn" data-tab="students">
+            <span class="nav-ico">👨‍🎓</span> শিক্ষার্থী তালিকা
+          </button>
+          <button type="button" class="nav-btn" data-tab="attendance">
+            <span class="nav-ico">✅</span> দৈনিক হাজিরা ও SMS
+          </button>
+          <button type="button" class="nav-btn" data-tab="fees">
+            <span class="nav-ico">💳</span> বেতন ও বকেয়া তালিকা
+          </button>
+          <button type="button" class="nav-btn" data-tab="sms">
+            <span class="nav-ico">💬</span> অভিভাবক SMS কেন্দ্র
+          </button>
+          <button type="button" class="nav-btn" data-tab="exams">
+            <span class="nav-ico">🏆</span> পরীক্ষা ও ফলাফল
+          </button>
+          <button type="button" class="nav-btn" data-tab="backup">
+            <span class="nav-ico">💾</span> ব্যাকআপ ও সেটিংস
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>🔒 অফলাইন লোকাল স্টোরেজ</div>
+        <div id="sidebarCount">০ জন শিক্ষার্থী • ০টি ব্যাচ</div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title" id="pageTitle">🏠 হোম ও ড্যাশবোর্ড</div>
+          <span class="desktop-pill">🖥 Desktop View</span>
+        </div>
+        <div class="topbar-actions no-print">
+          <button type="button" class="btn btn-purple btn-sm" data-goto="tutor">🧑‍🏫 টিউটর তথ্য</button>
+          <button type="button" class="btn btn-sms btn-sm" data-goto="sms">💬 অভিভাবক SMS</button>
+          <button type="button" class="btn btn-outline btn-sm" id="topExportBtn">⬇ ব্যাকআপ</button>
+          <button type="button" class="btn btn-outline btn-sm" id="topPrintBtn">🖨 প্রিন্ট</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="section active" id="sec-dashboard">
+          <div class="home-hero">
+            <div>
+              <div class="hero-tag">✨ স্মার্ট কোচিং ও টিউশন ম্যানেজমেন্ট</div>
+              <h2 id="homeWelcomeTitle">স্বাগতম, রেজাউল'স লার্নিং পয়েন্ট!</h2>
+              <p id="homeWelcomeSub">সহজ ও রঙিন ড্যাশবোর্ডে শিক্ষার্থী ভর্তি, ব্যাচ পরিচালনা, মাসিক বেতন পরিশোধ/বকেয়া তালিকা এবং অভিভাবক SMS সব একসাথে।</p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-outline btn-sm" style="background:#ffffff; color:#0f172a;" data-goto="students">➕ নতুন শিক্ষার্থী</button>
+              <button type="button" class="btn btn-outline btn-sm" style="background:#ffffff; color:#0f172a;" data-goto="fees">💳 বেতন ও বকেয়া</button>
+              <button type="button" class="btn btn-outline btn-sm" style="background:#ffffff; color:#0f172a;" data-goto="tutor">🧑‍🏫 টিউটর প্রোফাইল</button>
+            </div>
+          </div>
+
+          <div class="quick-grid">
+            <button type="button" class="quick-tile" data-goto="students">
+              <div class="q-ico bg-blue">👨‍🎓</div>
+              <strong>শিক্ষার্থী ভর্তি</strong>
+              <span>নতুন ছাত্রছাত্রী যুক্ত ও খুঁজুন</span>
+            </button>
+            <button type="button" class="quick-tile" data-goto="attendance">
+              <div class="q-ico bg-green">✅</div>
+              <strong>দৈনিক হাজিরা</strong>
+              <span>উপস্থিতি ও অনুপস্থিতি SMS</span>
+            </button>
+            <button type="button" class="quick-tile" data-goto="fees">
+              <div class="q-ico bg-amber">💰</div>
+              <strong>বেতন ও বকেয়া</strong>
+              <span>পরিশোধকারী ও বকেয়া তালিকা</span>
+            </button>
+            <button type="button" class="quick-tile" data-goto="sms">
+              <div class="q-ico bg-rose">📩</div>
+              <strong>অভিভাবক SMS</strong>
+              <span>এক ক্লিকে বার্তা পাঠান</span>
+            </button>
+            <button type="button" class="quick-tile" data-goto="batches">
+              <div class="q-ico bg-purple">🗂️</div>
+              <strong>ব্যাচ সেটিংস</strong>
+              <span>নতুন ব্যাচ ও নাম পরিবর্তন</span>
+            </button>
+          </div>
+
+          <div class="tutor-showcase">
+            <div class="tutor-profile-left">
+              <div class="tutor-avatar">🧑‍🏫</div>
+              <div class="tutor-meta">
+                <div class="tutor-role">প্রধান শিক্ষক ও পরিচালক • টিউটর প্রোফাইল</div>
+                <h3 id="homeTutorName">এম. রেজাউল</h3>
+                <div style="font-size:13.5px; color:#475569;" id="homeTutorBio">গণিত, অর্থনীতি ও আইসিটি বিষয়ে যত্নসহকারে পাঠদান ও প্রস্তুতিমূলক পরীক্ষা নেওয়া হয়।</div>
+                <div class="tutor-tags">
+                  <span>📚 বিষয়: <strong id="homeTutorSubjects">গণিত, অর্থনীতি, আইসিটি</strong></span>
+                  <span>•</span>
+                  <span>📍 ঠিকানা: <strong id="homeTutorAddress">নিধিকুন্ডু, জীবননগর, চুয়াডাঙ্গা</strong></span>
+                  <span>•</span>
+                  <span>📞 মোবাইল: <strong id="homeTutorPhone">01700000000</strong></span>
+                </div>
+              </div>
+            </div>
+            <div class="no-print">
+              <button type="button" class="btn btn-purple btn-sm" data-goto="tutor">✏️ টিউটর তথ্য সম্পাদনা</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon bg-blue">👨‍🎓</div>
+              <div>
+                <div class="stat-label">মোট শিক্ষার্থী</div>
+                <div class="stat-value" id="statStudents">0</div>
+                <div class="stat-sub">সক্রিয় ব্যাচে তালিকাভুক্ত</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-purple">🗂️</div>
+              <div>
+                <div class="stat-label">চলমান ব্যাচ</div>
+                <div class="stat-value" id="statBatches">0</div>
+                <div class="stat-sub" id="statBatchNames">ব্যাচসমূহ</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-green">✅</div>
+              <div>
+                <div class="stat-label">আজকের উপস্থিতি</div>
+                <div class="stat-value" id="statAttendance">0%</div>
+                <div class="stat-sub" id="statAttendanceSub">আজকের হাজিরা হিসাব</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-amber">💰</div>
+              <div>
+                <div class="stat-label">মোট ফি আদায়</div>
+                <div class="stat-value" id="statFees">৳0</div>
+                <div class="stat-sub" id="statFeesSub">০টি রসিদ তৈরি হয়েছে</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📋 ব্যাচভিত্তিক শিক্ষার্থীর সারসংক্ষেপ</h2>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" data-goto="batches">⚙ ব্যাচ যুক্ত/পরিবর্তন</button>
+                <button type="button" class="btn btn-primary btn-sm" data-goto="students">+ শিক্ষার্থী যোগ</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ব্যাচের নাম</th>
+                    <th>শিক্ষার্থী সংখ্যা</th>
+                    <th>গড় মাসিক ফি</th>
+                    <th>অবস্থা</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardBatchBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-tutor">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🧑‍🏫 টিউটর ও প্রতিষ্ঠানের তথ্য সংরক্ষণ</h2>
+            </div>
+            <form id="tutorForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="tutName">টিউটরের নাম *</label>
+                  <input type="text" id="tutName" required placeholder="যেমন: এম. রেজাউল" />
+                </div>
+                <div class="form-group">
+                  <label for="tutInstitute">কোচিং / প্রতিষ্ঠানের নাম *</label>
+                  <input type="text" id="tutInstitute" required placeholder="যেমন: রেজাউল'স লার্নিং পয়েন্ট" />
+                </div>
+                <div class="form-group">
+                  <label for="tutSubjects">পাঠদানের বিষয় / যোগ্যতা *</label>
+                  <input type="text" id="tutSubjects" required placeholder="যেমন: গণিত, অর্থনীতি, আইসিটি" />
+                </div>
+                <div class="form-group">
+                  <label for="tutPhone">মোবাইল নম্বর *</label>
+                  <input type="text" id="tutPhone" required placeholder="01XXXXXXXXX" />
+                </div>
+                <div class="form-group">
+                  <label for="tutTiming">ক্লাসের সময়সূচি</label>
+                  <input type="text" id="tutTiming" placeholder="যেমন: সকাল ৮টা - রাত ৮টা" />
+                </div>
+                <div class="form-group">
+                  <label for="tutAddress">ঠিকানা *</label>
+                  <input type="text" id="tutAddress" required placeholder="যেমন: নিধিকুন্ডু, জীবননগর, চুয়াডাঙ্গা" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:14px;">
+                <label for="tutBio">সংক্ষিপ্ত পরিচিতি / বিশেষ নির্দেশনা</label>
+                <textarea id="tutBio" rows="3" placeholder="শিক্ষার্থী ও অভিভাবকদের উদ্দেশ্যে সংক্ষিপ্ত তথ্য লিখুন..."></textarea>
+              </div>
+              <div style="margin-top:15px;">
+                <button type="submit" class="btn btn-primary">💾 টিউটর তথ্য সেভ করুন</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="section" id="sec-batches">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="batchFormTitle">🗂️ নতুন ব্যাচ যুক্ত করুন</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="cancelBatchEditBtn" style="display:none;">বাতিল করুন</button>
+            </div>
+            <form id="batchForm">
+              <input type="hidden" id="editingBatchOldName" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="batchNameInput">ব্যাচের নাম *</label>
+                  <input type="text" id="batchNameInput" required placeholder="যেমন: যমুনা বা শিউলি" />
+                </div>
+                <div class="form-group" style="justify-content: flex-end;">
+                  <button type="submit" class="btn btn-primary" id="saveBatchBtn">+ নতুন ব্যাচ যুক্ত করুন</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📌 বিদ্যমান ব্যাচসমূহ ও নাম পরিবর্তন</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ক্রমিক</th>
+                    <th>ব্যাচের নাম</th>
+                    <th>শিক্ষার্থী সংখ্যা</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody id="batchesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-students">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="studentFormTitle">➕ নতুন শিক্ষার্থী ভর্তি</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="cancelEditBtn" style="display:none;">বাতিল করুন</button>
+            </div>
+            <form id="studentForm">
+              <input type="hidden" id="editStudentId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="stRoll">রোল / আইডি *</label>
+                  <input type="text" id="stRoll" required placeholder="যেমন: 101" />
+                </div>
+                <div class="form-group">
+                  <label for="stName">শিক্ষার্থীর নাম *</label>
+                  <input type="text" id="stName" required placeholder="পূর্ণ নাম লিখুন" />
+                </div>
+                <div class="form-group">
+                  <label for="stBatch">ব্যাচ *</label>
+                  <select id="stBatch" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="stClass">শ্রেণি / বিষয়</label>
+                  <input type="text" id="stClass" placeholder="যেমন: নবম-দশম (গণিত)" />
+                </div>
+                <div class="form-group">
+                  <label for="stPhone">অভিভাবকের মোবাইল *</label>
+                  <input type="text" id="stPhone" required placeholder="01XXXXXXXXX" />
+                </div>
+                <div class="form-group">
+                  <label for="stFee">মাসিক ফি (৳) *</label>
+                  <input type="number" id="stFee" required min="0" placeholder="যেমন: 500" />
+                </div>
+              </div>
+              <div style="margin-top: 15px;">
+                <button type="submit" class="btn btn-primary" id="saveStudentBtn">💾 শিক্ষার্থী সেভ করুন</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">👨‍🎓 শিক্ষার্থী তালিকা</h2>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="filterBatch" style="width:auto;"></select>
+                <input type="text" id="searchStudent" placeholder="নাম, রোল বা ফোন খুঁজুন..." style="width:220px;" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>রোল</th>
+                    <th>নাম</th>
+                    <th>ব্যাচ</th>
+                    <th>শ্রেণি/বিষয়</th>
+                    <th>অভিভাবকের মোবাইল</th>
+                    <th>মাসিক ফি</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-attendance">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">✅ দৈনিক হাজিরা ও অভিভাবককে SMS</h2>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="attDate">তারিখ</label>
+                <input type="date" id="attDate" />
+              </div>
+              <div class="form-group">
+                <label for="attBatch">ব্যাচ নির্বাচন করুন</label>
+                <select id="attBatch"></select>
+              </div>
+              <div class="form-group" style="justify-content: flex-end;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" id="markAllPresentBtn">সবাই উপস্থিত</button>
+                  <button type="button" class="btn btn-success btn-sm" id="saveAttendanceBtn">💾 হাজিরা সেভ</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 16px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>রোল</th>
+                    <th>শিক্ষার্থীর নাম</th>
+                    <th>অভিভাবকের নম্বর</th>
+                    <th>উপস্থিতি</th>
+                    <th>অভিভাবক SMS</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-fees">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">💳 বেতন গ্রহণ ও রসিদ তৈরি</h2>
+            </div>
+            <form id="feeForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="feeStudent">শিক্ষার্থী নির্বাচন করুন *</label>
+                  <select id="feeStudent" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="feeMonth">মাস / সেশন *</label>
+                  <select id="feeMonth" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="feeAmount">পরিমাণ (৳) *</label>
+                  <input type="number" id="feeAmount" required min="1" />
+                </div>
+                <div class="form-group">
+                  <label for="feeMethod">মাধ্যম</label>
+                  <select id="feeMethod">
+                    <option value="নগদ">নগদ</option>
+                    <option value="বিকাশ">বিকাশ</option>
+                    <option value="নগদ (মোবাইল ব্যাংকিং)">নগদ (মোবাইল ব্যাংকিং)</option>
+                    <option value="রকেট">রকেট</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top: 15px;">
+                <button type="submit" class="btn btn-primary">🧾 রসিদ তৈরি ও সেভ করুন</button>
+              </div>
+            </form>
+
+            <div id="latestReceiptArea"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📊 মাসভিত্তিক বেতন পরিশোধকারী ও অপরিশোধিত তালিকা</h2>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="statusMonthFilter" style="width:auto;"></select>
+                <select id="statusBatchFilter" style="width:auto;"></select>
+              </div>
+            </div>
+
+            <div class="split-grid" style="margin-bottom:0;">
+              <div class="status-panel">
+                <div class="status-panel-head head-paid">
+                  <span>✅ বেতন পরিশোধকারী নাম</span>
+                  <span class="badge badge-paid" id="paidCountBadge">০ জন</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>রোল ও নাম</th>
+                        <th>ব্যাচ</th>
+                        <th>পরিমাণ</th>
+                        <th>SMS</th>
+                      </tr>
+                    </thead>
+                    <tbody id="paidStudentsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="status-panel">
+                <div class="status-panel-head head-unpaid">
+                  <span>⏳ অপরিশোধিত (বকেয়া) নাম</span>
+                  <span class="badge badge-unpaid" id="unpaidCountBadge">০ জন</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>রোল ও নাম</th>
+                        <th>ব্যাচ</th>
+                        <th>বকেয়া ফি</th>
+                        <th>অ্যাকশন / SMS</th>
+                      </tr>
+                    </thead>
+                    <tbody id="unpaidStudentsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🧾 সকল ফি আদায়ের ইতিহাস</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>রসিদ নং</th>
+                    <th>তারিখ</th>
+                    <th>শিক্ষার্থী</th>
+                    <th>ব্যাচ</th>
+                    <th>মাস</th>
+                    <th>পরিমাণ</th>
+                    <th>মাধ্যম</th>
+                    <th>SMS</th>
+                  </tr>
+                </thead>
+                <tbody id="feesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-sms">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">💬 অভিভাবকের কাছে সরাসরি এসএমএস (SMS) পাঠান</h2>
+            </div>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">
+              শিক্ষার্থী ও বার্তার ধরন বেছে নিয়ে সরাসরি ফোনের মেসেজ অ্যাপে বাংলা SMS খুলুন অথবা বার্তা কপি করুন।
+            </p>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="smsStudentSelect">শিক্ষার্থী নির্বাচন করুন</label>
+                <select id="smsStudentSelect"></select>
+              </div>
+              <div class="form-group">
+                <label for="smsTemplateType">বার্তার ধরন (টেমপ্লেট)</label>
+                <select id="smsTemplateType">
+                  <option value="due">💳 বকেয়া বেতন রিমাইন্ডার</option>
+                  <option value="absent">❌ ক্লাসে অনুপস্থিতির নোটিশ</option>
+                  <option value="exam">🏆 পরীক্ষার ফলাফল / তারিখ</option>
+                  <option value="custom">✍️ কাস্টম বার্তা</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:12px;">
+              <label for="smsMessageBox">এসএমএস বার্তা</label>
+              <textarea id="smsMessageBox" rows="4" placeholder="অভিভাবকের জন্য বার্তা লিখুন..."></textarea>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sms" id="sendCustomSmsBtn">📩 ফোনে SMS অ্যাপ খুলুন</button>
+              <button type="button" class="btn btn-outline" id="copySmsTextBtn">📋 বার্তা কপি করুন</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">⚡ দ্রুত এক-ক্লিক অভিভাবক SMS তালিকা</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>রোল</th>
+                    <th>শিক্ষার্থী</th>
+                    <th>ব্যাচ</th>
+                    <th>অভিভাবকের নম্বর</th>
+                    <th>দ্রুত SMS পাঠান</th>
+                  </tr>
+                </thead>
+                <tbody id="quickSmsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-exams">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🏆 পরীক্ষার নম্বর এন্ট্রি</h2>
+            </div>
+            <form id="examForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="exStudent">শিক্ষার্থী *</label>
+                  <select id="exStudent" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="exSubject">বিষয় / পরীক্ষার নাম *</label>
+                  <input type="text" id="exSubject" required placeholder="যেমন: সাধারণ গণিত (সাপ্তাহিক)" />
+                </div>
+                <div class="form-group">
+                  <label for="exFullMarks">পূর্ণমান *</label>
+                  <input type="number" id="exFullMarks" required min="1" value="100" />
+                </div>
+                <div class="form-group">
+                  <label for="exObtained">প্রাপ্ত নম্বর *</label>
+                  <input type="number" id="exObtained" required min="0" step="0.5" placeholder="যেমন: 85" />
+                </div>
+              </div>
+              <div style="margin-top: 15px;">
+                <button type="submit" class="btn btn-primary">💾 ফলাফল যোগ করুন</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🥇 ফলাফল ও মেধাক্রম (Merit List)</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>মেধাক্রম</th>
+                    <th>শিক্ষার্থী</th>
+                    <th>ব্যাচ</th>
+                    <th>বিষয়/পরীক্ষা</th>
+                    <th>প্রাপ্ত / পূর্ণমান</th>
+                    <th>শতাংশ</th>
+                    <th>গ্রেড</th>
+                    <th>SMS / মুছুন</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-backup">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">💾 অফলাইন ডেটা ব্যাকআপ ও রিস্টোর</h2>
+            </div>
+            <p style="font-size:14px; color:var(--muted); margin-bottom:14px;">
+              অ্যাপটি ব্রাউজার বা WebView-এর লোকাল স্টোরেজে ডেটা সংরক্ষণ করে। নিয়মিত JSON ব্যাকআপ ডাউনলোড করে পিসিতে রাখুন।
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="exportBackupBtn">⬇ JSON ব্যাকআপ ডাউনলোড</button>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                ⬆ ব্যাকআপ ফাইল রিস্টোর
+                <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+              </label>
+              <button type="button" class="btn btn-danger" id="resetAllDataBtn">🗑 সব ডেটা রিসেট</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "rejauls_learning_point_v4";
+    const INITIAL_BATCHES = ["পদ্মা", "মেঘনা", "শাপলা", "গোলাপ"];
+    const MONTHS_LIST = [
+      "জানুয়ারি ২০২৬", "ফেব্রুয়ারি ২০২৬", "মার্চ ২০২৬", "এপ্রিল ২০২৬",
+      "মে ২০২৬", "জুন ২০২৬", "জুলাই ২০২৬", "আগস্ট ২০২৬",
+      "সেপ্টেম্বর ২০২৬", "অক্টোবর ২০২৬", "নভেম্বর ২০২৬", "ডিসেম্বর ২০২৬",
+      "জানুয়ারি ২০২৭", "ফেব্রুয়ারি ২০২৭", "মার্চ ২০২৭"
+    ];
+
+    const TAB_TITLES = {
+      dashboard: "🏠 হোম ও ড্যাশবোর্ড",
+      tutor: "🧑‍🏫 টিউটর তথ্য",
+      batches: "🗂️ ব্যাচ ব্যবস্থাপনা",
+      students: "👨‍🎓 শিক্ষার্থী তালিকা",
+      attendance: "✅ দৈনিক হাজিরা ও SMS",
+      fees: "💳 বেতন ও বকেয়া তালিকা",
+      sms: "💬 অভিভাবক SMS কেন্দ্র",
+      exams: "🏆 পরীক্ষা ও ফলাফল",
+      backup: "💾 ব্যাকআপ ও সেটিংস"
+    };
+
+    const defaultState = {
+      tutor: {
+        name: "এম. রেজাউল",
+        institute: "রেজাউল'স লার্নিং পয়েন্ট",
+        subjects: "গণিত, অর্থনীতি, আইসিটি",
+        phone: "01700000000",
+        timing: "সকাল ৮টা - রাত ৮টা",
+        address: "নিধিকুন্ডু, জীবননগর, চুয়াডাঙ্গা",
+        bio: "নিয়মিত ক্লাস, সাপ্তাহিক পরীক্ষা ও অভিভাবক অবহিতকরণের মাধ্যমে শিক্ষার্থীদের প্রস্তুতি নিশ্চিত করা হয়।"
+      },
+      batches: INITIAL_BATCHES.slice(),
+      students: [
+        { id: "s1", roll: "101", name: "রাকিবুল ইসলাম", batch: "পদ্মা", className: "দশম (গণিত)", phone: "01711000001", fee: 600 },
+        { id: "s2", roll: "102", name: "নুসরাত জাহান", batch: "মেঘনা", className: "নবম (বিজ্ঞান)", phone: "01711000002", fee: 550 },
+        { id: "s3", roll: "201", name: "তানভীর আহমেদ", batch: "শাপলা", className: "একাদশ (অর্থনীতি)", phone: "01711000003", fee: 700 },
+        { id: "s4", roll: "202", name: "সাদিয়া আক্তার", batch: "পদ্মা", className: "দশম (গণিত)", phone: "01711000004", fee: 600 }
+      ],
+      attendance: {},
+      fees: [
+        {
+          id: "RCP-1001",
+          date: "2026-12-06",
+          studentId: "s1",
+          studentName: "রাকিবুল ইসলাম",
+          roll: "101",
+          batch: "পদ্মা",
+          phone: "01711000001",
+          month: "ডিসেম্বর ২০২৬",
+          amount: 600,
+          method: "নগদ"
+        }
+      ],
+      exams: []
+    };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        const batches = Array.isArray(parsed.batches) && parsed.batches.length
+          ? parsed.batches
+          : INITIAL_BATCHES.slice();
+        return {
+          tutor: Object.assign({}, defaultState.tutor, parsed.tutor || {}),
+          batches: batches,
+          students: Array.isArray(parsed.students) ? parsed.students : [],
+          attendance: parsed.attendance && typeof parsed.attendance === "object" ? parsed.attendance : {},
+          fees: Array.isArray(parsed.fees) ? parsed.fees : [],
+          exams: Array.isArray(parsed.exams) ? parsed.exams : []
+        };
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    let state = loadState();
+    let tempAttendance = {};
+    let toastTimer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("স্টোরেজে সেভ করতে সমস্যা হয়েছে");
+      }
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove("show");
+      }, 2600);
+    }
+
+    function switchTab(tabName) {
+      if (!TAB_TITLES[tabName]) tabName = "dashboard";
+      document.querySelectorAll(".section").forEach(function (sec) {
+        sec.classList.remove("active");
+      });
+      const activeSec = document.getElementById("sec-" + tabName);
+      if (activeSec) activeSec.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+
+      document.getElementById("pageTitle").textContent = TAB_TITLES[tabName];
+      syncBatchSelects();
+      if (tabName === "tutor") loadTutorForm();
+      if (tabName === "attendance") renderAttendanceList();
+      if (tabName === "fees" || tabName === "exams" || tabName === "sms") {
+        populateStudentSelects();
+        renderFeeStatusLists();
+      }
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
+    function getBrandFooter() {
+      return (state.tutor && state.tutor.institute) || "রেজাউল'স লার্নিং পয়েন্ট";
+    }
+
+    function openSmsIntent(phone, message) {
+      const cleanPhone = String(phone || "").replace(/[^\d+]/g, "");
+      if (!cleanPhone) {
+        showToast("শিক্ষার্থীর অভিভাবকের মোবাইল নম্বর পাওয়া যায়নি");
+        return;
+      }
+      const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
+      window.location.href = "sms:" + cleanPhone + sep + "body=" + encodeURIComponent(message);
+    }
+
+    function makeEl(tag, attrs, children) {
+      const el = document.createElement(tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          if (k === "className") el.className = attrs[k];
+          else if (k === "textContent") el.textContent = attrs[k];
+          else el.setAttribute(k, attrs[k]);
+        });
+      }
+      if (Array.isArray(children)) {
+        children.forEach(function (child) {
+          if (child !== null && child !== undefined) {
+            el.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+          }
+        });
+      }
+      return el;
+    }
+
+    function initMonthDropdowns() {
+      const feeMonthEl = document.getElementById("feeMonth");
+      const statusMonthEl = document.getElementById("statusMonthFilter");
+      if (!feeMonthEl.options.length) {
+        MONTHS_LIST.forEach(function (m) {
+          feeMonthEl.appendChild(makeEl("option", { value: m, textContent: m }));
+          statusMonthEl.appendChild(makeEl("option", { value: m, textContent: m }));
+        });
+        feeMonthEl.value = "ডিসেম্বর ২০২৬";
+        statusMonthEl.value = "ডিসেম্বর ২০২৬";
+      }
+    }
+
+    function syncBatchSelects() {
+      const stBatchEl = document.getElementById("stBatch");
+      const filterBatchEl = document.getElementById("filterBatch");
+      const attBatchEl = document.getElementById("attBatch");
+      const statusBatchEl = document.getElementById("statusBatchFilter");
+
+      const prevSt = stBatchEl.value;
+      const prevFilter = filterBatchEl.value || "ALL";
+      const prevAtt = attBatchEl.value;
+      const prevStatusBatch = statusBatchEl.value || "ALL";
+
+      function refillSelect(sel, includeAll) {
+        sel.innerHTML = "";
+        if (includeAll) {
+          sel.appendChild(makeEl("option", { value: "ALL", textContent: "সকল ব্যাচ" }));
+        }
+        state.batches.forEach(function (b) {
+          sel.appendChild(makeEl("option", { value: b, textContent: b }));
+        });
+      }
+
+      refillSelect(stBatchEl, false);
+      if (state.batches.indexOf(prevSt) !== -1) stBatchEl.value = prevSt;
+
+      refillSelect(filterBatchEl, true);
+      if (prevFilter === "ALL" || state.batches.indexOf(prevFilter) !== -1) filterBatchEl.value = prevFilter;
+
+      refillSelect(statusBatchEl, true);
+      if (prevStatusBatch === "ALL" || state.batches.indexOf(prevStatusBatch) !== -1) statusBatchEl.value = prevStatusBatch;
+
+      refillSelect(attBatchEl, false);
+      if (state.batches.indexOf(prevAtt) !== -1) attBatchEl.value = prevAtt;
+    }
+
+    function loadTutorForm() {
+      const t = state.tutor || defaultState.tutor;
+      document.getElementById("tutName").value = t.name || "";
+      document.getElementById("tutInstitute").value = t.institute || "";
+      document.getElementById("tutSubjects").value = t.subjects || "";
+      document.getElementById("tutPhone").value = t.phone || "";
+      document.getElementById("tutTiming").value = t.timing || "";
+      document.getElementById("tutAddress").value = t.address || "";
+      document.getElementById("tutBio").value = t.bio || "";
+    }
+
+    function saveTutorInfo(e) {
+      e.preventDefault();
+      state.tutor = {
+        name: document.getElementById("tutName").value.trim(),
+        institute: document.getElementById("tutInstitute").value.trim(),
+        subjects: document.getElementById("tutSubjects").value.trim(),
+        phone: document.getElementById("tutPhone").value.trim(),
+        timing: document.getElementById("tutTiming").value.trim(),
+        address: document.getElementById("tutAddress").value.trim(),
+        bio: document.getElementById("tutBio").value.trim()
+      };
+      saveState();
+      showToast("টিউটর তথ্য সংরক্ষিত হয়েছে");
+    }
+
+    function renderTutorShowcase() {
+      const t = state.tutor || defaultState.tutor;
+      document.getElementById("homeWelcomeTitle").textContent = "স্বাগতম, " + (t.institute || "রেজাউল'স লার্নিং পয়েন্ট") + "!";
+      document.getElementById("homeTutorName").textContent = t.name || "এম. রেজাউল";
+      document.getElementById("homeTutorBio").textContent = t.bio || "";
+      document.getElementById("homeTutorSubjects").textContent = t.subjects || "";
+      document.getElementById("homeTutorAddress").textContent = t.address || "";
+      document.getElementById("homeTutorPhone").textContent = t.phone || "";
+    }
+
+    function renderAll() {
+      initMonthDropdowns();
+      renderTutorShowcase();
+      document.getElementById("sidebarCount").textContent =
+        state.students.length + " জন শিক্ষার্থী • " + state.batches.length + "টি ব্যাচ";
+      syncBatchSelects();
+      renderDashboard();
+      renderBatchesTable();
+      renderStudents();
+      renderAttendanceList();
+      populateStudentSelects();
+      renderFeeStatusLists();
+      renderFeesTable();
+      renderQuickSmsTable();
+      renderResultsTable();
+    }
+
+    function saveBatch(e) {
+      e.preventDefault();
+      const input = document.getElementById("batchNameInput");
+      const newName = input.value.trim();
+      const oldName = document.getElementById("editingBatchOldName").value;
+      if (!newName) return;
+
+      if (oldName) {
+        if (newName !== oldName && state.batches.indexOf(newName) !== -1) {
+          showToast("এই নামে একটি ব্যাচ ইতিমধ্যে রয়েছে");
+          return;
+        }
+        const idx = state.batches.indexOf(oldName);
+        if (idx !== -1) state.batches[idx] = newName;
+
+        state.students.forEach(function (s) { if (s.batch === oldName) s.batch = newName; });
+        state.fees.forEach(function (f) { if (f.batch === oldName) f.batch = newName; });
+        state.exams.forEach(function (ex) { if (ex.batch === oldName) ex.batch = newName; });
+
+        const updatedAttendance = {};
+        Object.keys(state.attendance).forEach(function (key) {
+          const suffix = "_" + oldName;
+          if (key.endsWith(suffix)) {
+            updatedAttendance[key.slice(0, -suffix.length) + "_" + newName] = state.attendance[key];
+          } else {
+            updatedAttendance[key] = state.attendance[key];
+          }
+        });
+        state.attendance = updatedAttendance;
+
+        resetBatchForm();
+        saveState();
+        showToast('ব্যাচের নাম "' + oldName + '" থেকে "' + newName + '" করা হয়েছে');
+      } else {
+        if (state.batches.indexOf(newName) !== -1) {
+          showToast("এই ব্যাচটি ইতিমধ্যে তালিকায় আছে");
+          return;
+        }
+        state.batches.push(newName);
+        input.value = "";
+        saveState();
+        showToast('"' + newName + '" ব্যাচ যুক্ত হয়েছে');
+      }
+    }
+
+    function startRenameBatch(batchName) {
+      document.getElementById("editingBatchOldName").value = batchName;
+      document.getElementById("batchNameInput").value = batchName;
+      document.getElementById("batchFormTitle").textContent = '✏️ "' + batchName + '" ব্যাচের নাম পরিবর্তন';
+      document.getElementById("saveBatchBtn").textContent = "নাম আপডেট করুন";
+      document.getElementById("cancelBatchEditBtn").style.display = "inline-flex";
+      document.getElementById("batchNameInput").focus();
+    }
+
+    function resetBatchForm() {
+      document.getElementById("editingBatchOldName").value = "";
+      document.getElementById("batchNameInput").value = "";
+      document.getElementById("batchFormTitle").textContent = "🗂️ নতুন ব্যাচ যুক্ত করুন";
+      document.getElementById("saveBatchBtn").textContent = "+ নতুন ব্যাচ যুক্ত করুন";
+      document.getElementById("cancelBatchEditBtn").style.display = "none";
+    }
+
+    function deleteBatch(batchName) {
+      if (state.batches.length <= 1) {
+        showToast("অন্তত একটি ব্যাচ রাখা প্রয়োজন");
+        return;
+      }
+      if (!confirm('"' + batchName + '" ব্যাচটি মুছে ফেলতে চান?')) return;
+      state.batches = state.batches.filter(function (b) { return b !== batchName; });
+      if (document.getElementById("editingBatchOldName").value === batchName) resetBatchForm();
+      saveState();
+      showToast('"' + batchName + '" ব্যাচ মুছে ফেলা হয়েছে');
+    }
+
+    function renderBatchesTable() {
+      const tbody = document.getElementById("batchesTableBody");
+      tbody.innerHTML = "";
+      state.batches.forEach(function (b, i) {
+        const stCount = state.students.filter(function (s) { return s.batch === b; }).length;
+        const editBtn = makeEl("button", { type: "button", className: "btn btn-outline btn-sm", textContent: "✏️ নাম পরিবর্তন" });
+        editBtn.addEventListener("click", function () { startRenameBatch(b); });
+
+        const delBtn = makeEl("button", { type: "button", className: "btn btn-danger btn-sm", textContent: "🗑 মুছুন" });
+        delBtn.addEventListener("click", function () { deleteBatch(b); });
+
+        const actionTd = makeEl("td", null, [editBtn, " ", delBtn]);
+        const nameTd = makeEl("td", null, [makeEl("strong", { textContent: b })]);
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", { textContent: String(i + 1) }),
+          nameTd,
+          makeEl("td", { textContent: stCount + " জন" }),
+          actionTd
+        ]));
+      });
+    }
+
+    function renderDashboard() {
+      document.getElementById("statStudents").textContent = String(state.students.length);
+      document.getElementById("statBatches").textContent = String(state.batches.length);
+      document.getElementById("statBatchNames").textContent = state.batches.join(", ") || "কোনো ব্যাচ নেই";
+
+      const today = todayISO();
+      let totalMarked = 0;
+      let totalPresent = 0;
+      state.batches.forEach(function (b) {
+        const rec = state.attendance[today + "_" + b];
+        if (rec) {
+          Object.keys(rec).forEach(function (k) {
+            totalMarked++;
+            if (rec[k] === "Present") totalPresent++;
+          });
+        }
+      });
+      const attPct = totalMarked > 0 ? Math.round((totalPresent / totalMarked) * 100) : 0;
+      document.getElementById("statAttendance").textContent = attPct + "%";
+      document.getElementById("statAttendanceSub").textContent =
+        totalMarked > 0 ? totalPresent + "/" + totalMarked + " জন উপস্থিত (" + today + ")" : "আজকের হাজিরা এখনো নেওয়া হয়নি";
+
+      const totalFeeAmount = state.fees.reduce(function (sum, item) { return sum + Number(item.amount || 0); }, 0);
+      document.getElementById("statFees").textContent = "৳" + totalFeeAmount.toLocaleString("bn-BD");
+      document.getElementById("statFeesSub").textContent = state.fees.length + "টি রসিদ তৈরি হয়েছে";
+
+      const tbody = document.getElementById("dashboardBatchBody");
+      tbody.innerHTML = "";
+      state.batches.forEach(function (batch) {
+        const list = state.students.filter(function (s) { return s.batch === batch; });
+        const avgFee = list.length
+          ? Math.round(list.reduce(function (a, b) { return a + Number(b.fee || 0); }, 0) / list.length)
+          : 0;
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", null, [makeEl("strong", { textContent: batch })]),
+          makeEl("td", { textContent: list.length + " জন" }),
+          makeEl("td", { textContent: "৳" + avgFee }),
+          makeEl("td", null, [makeEl("span", { className: "badge badge-info", textContent: "● চলমান" })])
+        ]));
+      });
+    }
+
+    function saveStudent(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editStudentId").value;
+      const roll = document.getElementById("stRoll").value.trim();
+      const name = document.getElementById("stName").value.trim();
+      const batch = document.getElementById("stBatch").value;
+      const className = document.getElementById("stClass").value.trim() || "সাধারণ";
+      const phone = document.getElementById("stPhone").value.trim();
+      const fee = Number(document.getElementById("stFee").value || 0);
+
+      if (editId) {
+        const idx = state.students.findIndex(function (s) { return s.id === editId; });
+        if (idx !== -1) {
+          state.students[idx] = { id: editId, roll: roll, name: name, batch: batch, className: className, phone: phone, fee: fee };
+          showToast("শিক্ষার্থীর তথ্য আপডেট করা হয়েছে");
+        }
+      } else {
+        state.students.push({ id: "st_" + Date.now(), roll: roll, name: name, batch: batch, className: className, phone: phone, fee: fee });
+        showToast("নতুন শিক্ষার্থী যুক্ত হয়েছে");
+      }
+      resetStudentForm();
+      saveState();
+    }
+
+    function editStudent(id) {
+      const st = state.students.find(function (s) { return s.id === id; });
+      if (!st) return;
+      document.getElementById("editStudentId").value = st.id;
+      document.getElementById("stRoll").value = st.roll;
+      document.getElementById("stName").value = st.name;
+      if (st.batch && state.batches.indexOf(st.batch) === -1) {
+        state.batches.push(st.batch);
+        syncBatchSelects();
+      }
+      document.getElementById("stBatch").value = st.batch;
+      document.getElementById("stClass").value = st.className;
+      document.getElementById("stPhone").value = st.phone;
+      document.getElementById("stFee").value = st.fee;
+      document.getElementById("studentFormTitle").textContent = "✏️ শিক্ষার্থীর তথ্য সম্পাদনা";
+      document.getElementById("saveStudentBtn").textContent = "আপডেট সেভ করুন";
+      document.getElementById("cancelEditBtn").style.display = "inline-flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetStudentForm() {
+      document.getElementById("studentForm").reset();
+      document.getElementById("editStudentId").value = "";
+      document.getElementById("studentFormTitle").textContent = "➕ নতুন শিক্ষার্থী ভর্তি";
+      document.getElementById("saveStudentBtn").textContent = "💾 শিক্ষার্থী সেভ করুন";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      syncBatchSelects();
+    }
+
+    function deleteStudent(id) {
+      if (!confirm("আপনি কি এই শিক্ষার্থীর তথ্য মুছে ফেলতে চান?")) return;
+      state.students = state.students.filter(function (s) { return s.id !== id; });
+      saveState();
+      showToast("শিক্ষার্থী তালিকা থেকে মুছে ফেলা হয়েছে");
+    }
+
+    function renderStudents() {
+      const batchFilter = document.getElementById("filterBatch").value;
+      const query = document.getElementById("searchStudent").value.trim().toLowerCase();
+
+      const filtered = state.students.filter(function (s) {
+        const matchBatch = batchFilter === "ALL" || s.batch === batchFilter;
+        const matchQuery =
+          !query ||
+          s.name.toLowerCase().indexOf(query) !== -1 ||
+          String(s.roll).toLowerCase().indexOf(query) !== -1 ||
+          String(s.phone).toLowerCase().indexOf(query) !== -1;
+        return matchBatch && matchQuery;
+      });
+
+      const tbody = document.getElementById("studentsTableBody");
+      tbody.innerHTML = "";
+      if (!filtered.length) {
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", { colspan: "7", style: "text-align:center; color:var(--muted);", textContent: "কোনো শিক্ষার্থী পাওয়া যায়নি" })
+        ]));
+        return;
+      }
+
+      filtered.forEach(function (s) {
+        const editBtn = makeEl("button", { type: "button", className: "btn btn-outline btn-sm", textContent: "✏️" });
+        editBtn.addEventListener("click", function () { editStudent(s.id); });
+
+        const delBtn = makeEl("button", { type: "button", className: "btn btn-danger btn-sm", textContent: "🗑" });
+        delBtn.addEventListener("click", function () { deleteStudent(s.id); });
+
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", null, [makeEl("strong", { textContent: s.roll })]),
+          makeEl("td", { textContent: s.name }),
+          makeEl("td", null, [makeEl("span", { className: "badge badge-info", textContent: s.batch || "নির্ধারিত নয়" })]),
+          makeEl("td", { textContent: s.className }),
+          makeEl("td", { textContent: s.phone }),
+          makeEl("td", { textContent: "৳" + Number(s.fee).toLocaleString("bn-BD") }),
+          makeEl("td", null, [editBtn, " ", delBtn])
+        ]));
+      });
+    }
+
+    function renderAttendanceList() {
+      const dateInput = document.getElementById("attDate");
+      if (!dateInput.value) dateInput.value = todayISO();
+      const date = dateInput.value;
+      const batch = document.getElementById("attBatch").value;
+      const key = date + "_" + batch;
+      const savedForKey = state.attendance[key] || {};
+
+      const studentsInBatch = state.students.filter(function (s) { return s.batch === batch; });
+      tempAttendance = {};
+      studentsInBatch.forEach(function (s) {
+        tempAttendance[s.id] = savedForKey[s.id] || "Present";
+      });
+
+      const tbody = document.getElementById("attendanceTableBody");
+      tbody.innerHTML = "";
+      if (!studentsInBatch.length) {
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", { colspan: "5", style: "text-align:center; color:var(--muted);", textContent: "এই ব্যাচে কোনো শিক্ষার্থী নেই" })
+        ]));
+        return;
+      }
+
+      studentsInBatch.forEach(function (s) {
+        const status = tempAttendance[s.id];
+        const isPresent = status === "Present";
+
+        const toggleBtn = makeEl("button", {
+          type: "button",
+          className: "btn btn-sm " + (isPresent ? "btn-success" : "btn-danger"),
+          textContent: isPresent ? "✓ উপস্থিত" : "✕ অনুপস্থিত"
+        });
+        toggleBtn.addEventListener("click", function () {
+          const next = tempAttendance[s.id] === "Present" ? "Absent" : "Present";
+          tempAttendance[s.id] = next;
+          toggleBtn.className = "btn btn-sm " + (next === "Present" ? "btn-success" : "btn-danger");
+          toggleBtn.textContent = next === "Present" ? "✓ উপস্থিত" : "✕ অনুপস্থিত";
+        });
+
+        const smsBtn = makeEl("button", { type: "button", className: "btn btn-sms btn-sm", textContent: "📩 SMS পাঠান" });
+        smsBtn.addEventListener("click", function () { sendAttendanceSms(s.id); });
+
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", null, [makeEl("strong", { textContent: s.roll })]),
+          makeEl("td", { textContent: s.name }),
+          makeEl("td", { textContent: s.phone }),
+          makeEl("td", null, [toggleBtn]),
+          makeEl("td", null, [smsBtn])
+        ]));
+      });
+    }
+
+    function sendAttendanceSms(studentId) {
+      const st = state.students.find(function (s) { return s.id === studentId; });
+      if (!st) return;
+      const date = document.getElementById("attDate").value || todayISO();
+      const status = tempAttendance[studentId] || "Present";
+      const brand = getBrandFooter();
+      const msg = status === "Present"
+        ? "সম্মানিত অভিভাবক, আজ (" + date + ") আপনার সন্তান " + st.name + " (রোল: " + st.roll + ", ব্যাচ: " + st.batch + ") ক্লাসে উপস্থিত রয়েছে। - " + brand
+        : "সম্মানিত অভিভাবক, আজ (" + date + ") আপনার সন্তান " + st.name + " (রোল: " + st.roll + ", ব্যাচ: " + st.batch + ") কোচিং ক্লাসে অনুপস্থিত রয়েছে। - " + brand;
+      openSmsIntent(st.phone, msg);
+    }
+
+    function markAllAttendance(status) {
+      Object.keys(tempAttendance).forEach(function (id) { tempAttendance[id] = status; });
+      renderAttendanceList();
+      showToast(status === "Present" ? "সবাইকে উপস্থিত মার্ক করা হয়েছে" : "সবাইকে অনুপস্থিত মার্ক করা হয়েছে");
+    }
+
+    function saveAttendance() {
+      const date = document.getElementById("attDate").value || todayISO();
+      const batch = document.getElementById("attBatch").value;
+      if (!batch) return;
+      state.attendance[date + "_" + batch] = Object.assign({}, tempAttendance);
+      saveState();
+      showToast(batch + " ব্যাচের (" + date + ") হাজিরা সেভ হয়েছে");
+    }
+
+    function populateStudentSelects() {
+      const feeSel = document.getElementById("feeStudent");
+      const exSel = document.getElementById("exStudent");
+      const smsSel = document.getElementById("smsStudentSelect");
+      const prevFee = feeSel.value;
+      const prevEx = exSel.value;
+      const prevSms = smsSel.value;
+
+      [feeSel, exSel, smsSel].forEach(function (sel) {
+        sel.innerHTML = "";
+        if (!state.students.length) {
+          sel.appendChild(makeEl("option", { value: "", textContent: "আগে শিক্ষার্থী যুক্ত করুন" }));
+        } else {
+          state.students.forEach(function (s) {
+            sel.appendChild(makeEl("option", {
+              value: s.id,
+              textContent: s.roll + " — " + s.name + " (" + s.batch + ")"
+            }));
+          });
+        }
+      });
+
+      if (state.students.some(function (s) { return s.id === prevFee; })) feeSel.value = prevFee;
+      if (state.students.some(function (s) { return s.id === prevEx; })) exSel.value = prevEx;
+      if (state.students.some(function (s) { return s.id === prevSms; })) smsSel.value = prevSms;
+
+      autoFillStudentFee();
+      fillSmsTemplate();
+    }
+
+    function autoFillStudentFee() {
+      const st = state.students.find(function (s) { return s.id === document.getElementById("feeStudent").value; });
+      if (st) document.getElementById("feeAmount").value = st.fee || "";
+    }
+
+    function createFeeReceipt(e) {
+      e.preventDefault();
+      const st = state.students.find(function (s) { return s.id === document.getElementById("feeStudent").value; });
+      if (!st) {
+        showToast("অনুগ্রহ করে একজন শিক্ষার্থী নির্বাচন করুন");
+        return;
+      }
+
+      const month = document.getElementById("feeMonth").value;
+      const amount = Number(document.getElementById("feeAmount").value || 0);
+      const method = document.getElementById("feeMethod").value;
+
+      const receipt = {
+        id: "RCP-" + String(state.fees.length + 1001),
+        date: todayISO(),
+        studentId: st.id,
+        studentName: st.name,
+        roll: st.roll,
+        batch: st.batch,
+        phone: st.phone,
+        month: month,
+        amount: amount,
+        method: method
+      };
+
+      state.fees.unshift(receipt);
+      document.getElementById("statusMonthFilter").value = month;
+      saveState();
+      renderReceiptCard(receipt);
+      showToast("ফি রসিদ তৈরি ও সংরক্ষিত হয়েছে");
+    }
+
+    function sendFeeConfirmationSms(receiptId) {
+      const r = state.fees.find(function (f) { return f.id === receiptId; });
+      if (!r) return;
+      const st = state.students.find(function (s) { return s.id === r.studentId || (s.roll === r.roll && s.name === r.studentName); });
+      const phone = r.phone || (st && st.phone) || "";
+      const msg = "সম্মানিত অভিভাবক, " + r.studentName + " (রোল: " + r.roll + ")-এর " + r.month + " মাসের বেতন ৳" + r.amount + " (" + r.method + ") পরিশোধিত হয়েছে। রসিদ নং: " + r.id + "। - " + getBrandFooter();
+      openSmsIntent(phone, msg);
+    }
+
+    function sendDueReminderSms(studentId, monthName) {
+      const st = state.students.find(function (s) { return s.id === studentId; });
+      if (!st) return;
+      const msg = "সম্মানিত অভিভাবক, আপনার সন্তান " + st.name + " (রোল: " + st.roll + ", ব্যাচ: " + st.batch + ")-এর " + monthName + " মাসের কোচিং ফি ৳" + st.fee + " বকেয়া রয়েছে। অনুগ্রহ করে দ্রুত পরিশোধ করবেন। - " + getBrandFooter();
+      openSmsIntent(st.phone, msg);
+    }
+
+    function quickPayForStudent(studentId, monthName) {
+      document.getElementById("feeStudent").value = studentId;
+      document.getElementById("feeMonth").value = monthName;
+      autoFillStudentFee();
+      document.getElementById("feeForm").scrollIntoView({ behavior: "smooth" });
+      showToast("ফর্মে তথ্য বসানো হয়েছে, সেভ করুন");
+    }
+
+    function renderReceiptCard(r) {
+      const area = document.getElementById("latestReceiptArea");
+      area.innerHTML = "";
+      const smsBtn = makeEl("button", { type: "button", className: "btn btn-sms btn-sm", textContent: "📩 অভিভাবককে রসিদ SMS পাঠান" });
+      smsBtn.addEventListener("click", function () { sendFeeConfirmationSms(r.id); });
+
+      const box = makeEl("div", { className: "receipt-box" }, [
+        makeEl("div", { className: "receipt-head" }, [
+          makeEl("div", null, [
+            makeEl("strong", { textContent: "🎓 " + getBrandFooter() }),
+            makeEl("div", { style: "font-size:12px; color:var(--muted);", textContent: "টিউটর: " + ((state.tutor && state.tutor.name) || "") + " • মানি রসিদ" })
+          ]),
+          makeEl("div", { style: "text-align:right; font-size:13px;" }, [
+            makeEl("div", null, [makeEl("strong", { textContent: "রসিদ নং: " }), r.id]),
+            makeEl("div", null, [makeEl("strong", { textContent: "তারিখ: " }), r.date])
+          ])
+        ]),
+        makeEl("div", { className: "receipt-row" }, [
+          makeEl("span", { textContent: "শিক্ষার্থী:" }),
+          makeEl("strong", { textContent: r.studentName + " (রোল: " + r.roll + ")" })
+        ]),
+        makeEl("div", { className: "receipt-row" }, [
+          makeEl("span", { textContent: "ব্যাচ:" }),
+          makeEl("span", { textContent: r.batch })
+        ]),
+        makeEl("div", { className: "receipt-row" }, [
+          makeEl("span", { textContent: "মাস / খাত:" }),
+          makeEl("span", { textContent: r.month })
+        ]),
+        makeEl("div", { className: "receipt-row" }, [
+          makeEl("span", { textContent: "পরিশোধের মাধ্যম:" }),
+          makeEl("span", { textContent: r.method })
+        ]),
+        makeEl("div", { className: "receipt-row", style: "border-top:1px solid #bfdbfe; padding-top:8px; margin-top:8px;" }, [
+          makeEl("strong", { textContent: "মোট জমাকৃত ফি:" }),
+          makeEl("strong", { style: "font-size:16px; color:#059669;", textContent: "৳" + Number(r.amount).toLocaleString("bn-BD") })
+        ]),
+        makeEl("div", { className: "no-print", style: "margin-top:12px;" }, [smsBtn])
+      ]);
+      area.appendChild(box);
+    }
+
+    function renderFeeStatusLists() {
+      const selectedMonth = document.getElementById("statusMonthFilter").value || "ডিসেম্বর ২০২৬";
+      const selectedBatch = document.getElementById("statusBatchFilter").value || "ALL";
+      const targetStudents = state.students.filter(function (s) { return selectedBatch === "ALL" || s.batch === selectedBatch; });
+
+      const paidList = [];
+      const unpaidList = [];
+
+      targetStudents.forEach(function (st) {
+        const payment = state.fees.find(function (f) {
+          return f.month === selectedMonth && (f.studentId === st.id || (f.roll === st.roll && f.studentName === st.name));
+        });
+        if (payment) paidList.push({ student: st, payment: payment });
+        else unpaidList.push(st);
+      });
+
+      document.getElementById("paidCountBadge").textContent = paidList.length + " জন";
+      document.getElementById("unpaidCountBadge").textContent = unpaidList.length + " জন";
+
+      const paidBody = document.getElementById("paidStudentsBody");
+      paidBody.innerHTML = "";
+      if (!paidList.length) {
+        paidBody.appendChild(makeEl("tr", null, [
+          makeEl("td", { colspan: "4", style: "text-align:center; color:var(--muted);", textContent: "এই মাসে এখনো কেউ পরিশোধ করেনি" })
+        ]));
+      } else {
+        paidList.forEach(function (item) {
+          const smsBtn = makeEl("button", { type: "button", className: "btn btn-outline btn-sm", textContent: "📩 রসিদ SMS" });
+          smsBtn.addEventListener("click", function () { sendFeeConfirmationSms(item.payment.id); });
+          paidBody.appendChild(makeEl("tr", null, [
+            makeEl("td", { textContent: item.student.roll + " — " + item.student.name }),
+            makeEl("td", null, [makeEl("span", { className: "badge badge-info", textContent: item.student.batch })]),
+            makeEl("td", null, [makeEl("strong", { style: "color:#059669;", textContent: "৳" + Number(item.payment.amount).toLocaleString("bn-BD") })]),
+            makeEl("td", null, [smsBtn])
+          ]));
+        });
+      }
+
+      const unpaidBody = document.getElementById("unpaidStudentsBody");
+      unpaidBody.innerHTML = "";
+      if (!unpaidList.length) {
+        unpaidBody.appendChild(makeEl("tr", null, [
+          makeEl("td", { colspan: "4", style: "text-align:center; color:#059669;", textContent: "সকলের বেতন পরিশোধিত!" })
+        ]));
+      } else {
+        unpaidList.forEach(function (st) {
+          const smsBtn = makeEl("button", { type: "button", className: "btn btn-sms btn-sm", textContent: "📩 বকেয়া SMS" });
+          smsBtn.addEventListener("click", function () { sendDueReminderSms(st.id, selectedMonth); });
+
+          const payBtn = makeEl("button", { type: "button", className: "btn btn-outline btn-sm", textContent: "জমা নিন" });
+          payBtn.addEventListener("click", function () { quickPayForStudent(st.id, selectedMonth); });
+
+          unpaidBody.appendChild(makeEl("tr", null, [
+            makeEl("td", { textContent: st.roll + " — " + st.name }),
+            makeEl("td", null, [makeEl("span", { className: "badge badge-info", textContent: st.batch })]),
+            makeEl("td", null, [makeEl("strong", { style: "color:#dc2626;", textContent: "৳" + Number(st.fee).toLocaleString("bn-BD") })]),
+            makeEl("td", null, [smsBtn, " ", payBtn])
+          ]));
+        });
+      }
+    }
+
+    function renderFeesTable() {
+      const tbody = document.getElementById("feesTableBody");
+      tbody.innerHTML = "";
+      if (!state.fees.length) {
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", { colspan: "8", style: "text-align:center; color:var(--muted);", textContent: "এখনো কোনো ফি রসিদ নেই" })
+        ]));
+        return;
+      }
+
+      state.fees.forEach(function (f) {
+        const smsBtn = makeEl("button", { type: "button", className: "btn btn-sms btn-sm", textContent: "📩 SMS" });
+        smsBtn.addEventListener("click", function () { sendFeeConfirmationSms(f.id); });
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", null, [makeEl("strong", { textContent: f.id })]),
+          makeEl("td", { textContent: f.date }),
+          makeEl("td", { textContent: f.studentName + " (" + f.roll + ")" }),
+          makeEl("td", { textContent: f.batch }),
+          makeEl("td", { textContent: f.month }),
+          makeEl("td", { textContent: "৳" + Number(f.amount).toLocaleString("bn-BD") }),
+          makeEl("td", { textContent: f.method }),
+          makeEl("td", null, [smsBtn])
+        ]));
+      });
+    }
+
+    function fillSmsTemplate() {
+      const st = state.students.find(function (s) { return s.id === document.getElementById("smsStudentSelect").value; });
+      const type = document.getElementById("smsTemplateType").value;
+      const box = document.getElementById("smsMessageBox");
+      if (!st) {
+        box.value = "";
+        return;
+      }
+      const brand = getBrandFooter();
+      const month = document.getElementById("statusMonthFilter").value || "ডিসেম্বর ২০২৬";
+      if (type === "due") {
+        box.value = "সম্মানিত অভিভাবক, আপনার সন্তান " + st.name + " (রোল: " + st.roll + ", ব্যাচ: " + st.batch + ")-এর " + month + " মাসের কোচিং ফি ৳" + st.fee + " বকেয়া রয়েছে। দ্রুত পরিশোধের অনুরোধ রইল। - " + brand;
+      } else if (type === "absent") {
+        box.value = "সম্মানিত অভিভাবক, আজ (" + todayISO() + ") আপনার সন্তান " + st.name + " (রোল: " + st.roll + ", ব্যাচ: " + st.batch + ") ক্লাসে অনুপস্থিত রয়েছে। - " + brand;
+      } else if (type === "exam") {
+        box.value = "সম্মানিত অভিভাবক, আগামীকাল " + st.batch + " ব্যাচের পরীক্ষা অনুষ্ঠিত হবে। আপনার সন্তান " + st.name + " (রোল: " + st.roll + ")-কে যথাসময়ে পাঠানোর অনুরোধ রইল। - " + brand;
+      } else {
+        box.value = "সম্মানিত অভিভাবক (" + st.name + ", রোল: " + st.roll + "), ";
+      }
+    }
+
+    function sendCustomSms() {
+      const st = state.students.find(function (s) { return s.id === document.getElementById("smsStudentSelect").value; });
+      const msg = document.getElementById("smsMessageBox").value.trim();
+      if (!st) return showToast("আগে শিক্ষার্থী নির্বাচন করুন");
+      if (!msg) return showToast("অনুগ্রহ করে বার্তা লিখুন");
+      openSmsIntent(st.phone, msg);
+    }
+
+    function copySmsText() {
+      const text = document.getElementById("smsMessageBox").value;
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function () {});
+      }
+      showToast("SMS বার্তা কপি করা হয়েছে");
+    }
+
+    function renderQuickSmsTable() {
+      const tbody = document.getElementById("quickSmsTableBody");
+      tbody.innerHTML = "";
+      if (!state.students.length) {
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", { colspan: "5", style: "text-align:center; color:var(--muted);", textContent: "কোনো শিক্ষার্থী নেই" })
+        ]));
+        return;
+      }
+      const month = document.getElementById("statusMonthFilter").value || "ডিসেম্বর ২০২৬";
+      state.students.forEach(function (st) {
+        const dueBtn = makeEl("button", { type: "button", className: "btn btn-sms btn-sm", textContent: "💳 বকেয়া SMS" });
+        dueBtn.addEventListener("click", function () { sendDueReminderSms(st.id, month); });
+
+        const customBtn = makeEl("button", { type: "button", className: "btn btn-outline btn-sm", textContent: "✍️ কাস্টম SMS" });
+        customBtn.addEventListener("click", function () {
+          document.getElementById("smsStudentSelect").value = st.id;
+          document.getElementById("smsTemplateType").value = "custom";
+          fillSmsTemplate();
+          document.getElementById("smsMessageBox").focus();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", null, [makeEl("strong", { textContent: st.roll })]),
+          makeEl("td", { textContent: st.name }),
+          makeEl("td", null, [makeEl("span", { className: "badge badge-info", textContent: st.batch })]),
+          makeEl("td", { textContent: st.phone }),
+          makeEl("td", null, [dueBtn, " ", customBtn])
+        ]));
+      });
+    }
+
+    function calcGrade(pct) {
+      if (pct >= 80) return "A+";
+      if (pct >= 70) return "A";
+      if (pct >= 60) return "A-";
+      if (pct >= 50) return "B";
+      if (pct >= 40) return "C";
+      if (pct >= 33) return "D";
+      return "F";
+    }
+
+    function addExamResult(e) {
+      e.preventDefault();
+      const st = state.students.find(function (s) { return s.id === document.getElementById("exStudent").value; });
+      if (!st) return showToast("শিক্ষার্থী নির্বাচন করুন");
+
+      const subject = document.getElementById("exSubject").value.trim();
+      const fullMarks = Number(document.getElementById("exFullMarks").value || 100);
+      const obtained = Number(document.getElementById("exObtained").value || 0);
+      const pct = fullMarks > 0 ? Number(((obtained / fullMarks) * 100).toFixed(1)) : 0;
+
+      state.exams.push({
+        id: "ex_" + Date.now(),
+        studentId: st.id,
+        studentName: st.name,
+        roll: st.roll,
+        batch: st.batch,
+        phone: st.phone,
+        subject: subject,
+        obtained: obtained,
+        fullMarks: fullMarks,
+        pct: pct,
+        grade: calcGrade(pct)
+      });
+
+      saveState();
+      document.getElementById("exSubject").value = "";
+      document.getElementById("exObtained").value = "";
+      showToast("পরীক্ষার ফলাফল যুক্ত হয়েছে");
+    }
+
+    function sendExamSms(examId) {
+      const ex = state.exams.find(function (item) { return item.id === examId; });
+      if (!ex) return;
+      const st = state.students.find(function (s) { return s.id === ex.studentId || s.roll === ex.roll; });
+      const phone = ex.phone || (st && st.phone) || "";
+      const msg = "সম্মানিত অভিভাবক, " + ex.studentName + " (রোল: " + ex.roll + ")-এর \"" + ex.subject + "\" পরীক্ষায় প্রাপ্ত নম্বর " + ex.obtained + "/" + ex.fullMarks + " (" + ex.pct + "%, গ্রেড: " + ex.grade + ")। - " + getBrandFooter();
+      openSmsIntent(phone, msg);
+    }
+
+    function deleteExam(id) {
+      state.exams = state.exams.filter(function (ex) { return ex.id !== id; });
+      saveState();
+      showToast("ফলাফল মুছে ফেলা হয়েছে");
+    }
+
+    function renderResultsTable() {
+      const tbody = document.getElementById("resultsTableBody");
+      tbody.innerHTML = "";
+      if (!state.exams.length) {
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", { colspan: "8", style: "text-align:center; color:var(--muted);", textContent: "কোনো পরীক্ষার ফলাফল যুক্ত করা হয়নি" })
+        ]));
+        return;
+      }
+
+      const sorted = state.exams.slice().sort(function (a, b) { return b.pct - a.pct; });
+      sorted.forEach(function (ex, i) {
+        const smsBtn = makeEl("button", { type: "button", className: "btn btn-sms btn-sm", textContent: "📩 SMS" });
+        smsBtn.addEventListener("click", function () { sendExamSms(ex.id); });
+
+        const delBtn = makeEl("button", { type: "button", className: "btn btn-danger btn-sm", textContent: "🗑" });
+        delBtn.addEventListener("click", function () { deleteExam(ex.id); });
+
+        tbody.appendChild(makeEl("tr", null, [
+          makeEl("td", null, [makeEl("span", { className: "badge " + (i === 0 ? "badge-warn" : "badge-info"), textContent: "#" + (i + 1) })]),
+          makeEl("td", null, [makeEl("strong", { textContent: ex.studentName }), " (" + ex.roll + ")"]),
+          makeEl("td", { textContent: ex.batch }),
+          makeEl("td", { textContent: ex.subject }),
+          makeEl("td", { textContent: ex.obtained + " / " + ex.fullMarks }),
+          makeEl("td", { textContent: ex.pct + "%" }),
+          makeEl("td", null, [makeEl("strong", { textContent: ex.grade })]),
+          makeEl("td", null, [smsBtn, " ", delBtn])
+        ]));
+      });
+    }
+
+    function exportData() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rejauls-learning-point-backup-" + todayISO() + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("ব্যাকআপ ফাইল ডাউনলোড হয়েছে");
+    }
+
+    function importData(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed.students)) return showToast("সঠিক ব্যাকআপ ফাইল নয়");
+          const batches = Array.isArray(parsed.batches) && parsed.batches.length
+            ? parsed.batches
+            : INITIAL_BATCHES.slice();
+          state = {
+            tutor: Object.assign({}, defaultState.tutor, parsed.tutor || {}),
+            batches: batches,
+            students: parsed.students || [],
+            attendance: parsed.attendance || {},
+            fees: parsed.fees || [],
+            exams: parsed.exams || []
+          };
+          saveState();
+          showToast("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে");
+        } catch (err) {
+          showToast("ফাইল পড়তে সমস্যা হয়েছে");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function clearAllData() {
+      if (!confirm("সতর্কতা: সব ডেটা মুছে যাবে। আপনি কি নিশ্চিত?")) return;
+      state = cloneDefault();
+      resetBatchForm();
+      saveState();
+      showToast("ডেটা ডিফল্ট অবস্থায় রিসেট করা হয়েছে");
+    }
+
+    function bindEvents() {
+      document.getElementById("topExportBtn").addEventListener("click", exportData);
+      document.getElementById("topPrintBtn").addEventListener("click", function () { window.print(); });
+
+      document.querySelectorAll(".nav-btn[data-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.querySelectorAll("[data-goto]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          switchTab(el.getAttribute("data-goto"));
+        });
+      });
+
+      document.getElementById("tutorForm").addEventListener("submit", saveTutorInfo);
+      document.getElementById("batchForm").addEventListener("submit", saveBatch);
+      document.getElementById("cancelBatchEditBtn").addEventListener("click", resetBatchForm);
+      document.getElementById("studentForm").addEventListener("submit", saveStudent);
+      document.getElementById("cancelEditBtn").addEventListener("click", resetStudentForm);
+      document.getElementById("filterBatch").addEventListener("change", renderStudents);
+      document.getElementById("searchStudent").addEventListener("input", renderStudents);
+
+      document.getElementById("attDate").addEventListener("change", renderAttendanceList);
+      document.getElementById("attBatch").addEventListener("change", renderAttendanceList);
+      document.getElementById("markAllPresentBtn").addEventListener("click", function () { markAllAttendance("Present"); });
+      document.getElementById("saveAttendanceBtn").addEventListener("click", saveAttendance);
+
+      document.getElementById("feeStudent").addEventListener("change", autoFillStudentFee);
+      document.getElementById("feeMonth").addEventListener("change", function () {
+        document.getElementById("statusMonthFilter").value = document.getElementById("feeMonth").value;
+        renderFeeStatusLists();
+      });
+      document.getElementById("statusMonthFilter").addEventListener("change", renderFeeStatusLists);
+      document.getElementById("statusBatchFilter").addEventListener("change", renderFeeStatusLists);
+      document.getElementById("feeForm").addEventListener("submit", createFeeReceipt);
+
+      document.getElementById("smsStudentSelect").addEventListener("change", fillSmsTemplate);
+      document.getElementById("smsTemplateType").addEventListener("change", fillSmsTemplate);
+      document.getElementById("sendCustomSmsBtn").addEventListener("click", sendCustomSms);
+      document.getElementById("copySmsTextBtn").addEventListener("click", copySmsText);
+
+      document.getElementById("examForm").addEventListener("submit", addExamResult);
+
+      document.getElementById("exportBackupBtn").addEventListener("click", exportData);
+      document.getElementById("importFileInput").addEventListener("change", importData);
+      document.getElementById("resetAllDataBtn").addEventListener("click", clearAllData);
+    }
+
+    bindEvents();
+    renderAll();
+  </script>
+</body>
+</html>
